@@ -1,0 +1,65 @@
+/* เมื่อเมาส์วางบน path (มณฑล) ให้เปลี่ยนสี */
+#china-map path:hover {
+    fill: #ff9900 !important; /* เปลี่ยนสีเติมเป็นสีส้ม */
+    stroke: #cc6600;
+    stroke-width: 1.5; /* ขอบหนาขึ้น */
+    cursor: pointer; /* เปลี่ยนเคอร์เซอร์เป็นรูปนิ้วชี้ */
+}
+
+#china-map path {
+    /* ทำให้การเปลี่ยนสีดูนุ่มนวล */
+    transition: fill 0.3s, stroke-width 0.3s; 
+}
+/* 1. ส่วน Body: จัดวางเนื้อหาให้อยู่ตรงกลางของหน้าจอ */
+body {
+    background-color: #d8d3c9; 
+    margin: 1000;
+    padding: 0;
+    font-family: Arial, sans-serif;
+    text-align: center;
+    
+    /* ⭐ โค้ดที่สำคัญในการทำให้เนื้อหาหลักอยู่กึ่งกลางแนวตั้ง ⭐ */
+    min-height: 100vh; /* ทำให้ body สูงเต็มหน้าจอ */
+    display: flex;
+    flex-direction: column; /* จัดเรียงองค์ประกอบในแนวตั้ง */
+    align-items: center; /* จัดให้อยู่กึ่งกลางแนวนอน */
+    justify-content: center; /* จัดให้อยู่กึ่งกลางแนวตั้ง (หากเนื้อหาน้อย) */
+}
+
+/* 2. ส่วน Container: กล่องหลักที่ครอบทุกอย่าง */
+.container {
+    padding-top: 20px;
+    /* ⭐ ปรับ max-width ให้เหมาะสม หรือเพิ่มระยะห่าง ⭐ */
+    max-width: 1300px; 
+    margin: 30px auto; /* เพิ่ม margin ด้านบนและล่าง เพื่อเว้นขอบจากหน้าจอ */
+    
+    /* อาจเพิ่ม padding ด้านในเล็กน้อย */
+    padding: 10px;
+}
+
+/* 3. ส่วนแผนที่ SVG */
+#china-map {
+    /* ให้แผนที่มีความกว้าง 100% ของ container */
+    width: 100%;
+    /* ปรับความสูงตามสัดส่วนอัตโนมัติ */
+    height: auto; 
+    
+    background-color: white;
+    border: 1px solid #ccc;
+    box-shadow: 30 20px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* ส่วน: #province-name-display */
+#province-name-display {
+    padding: 10px;
+    margin: 20px auto;
+    background-color: #ffffff;
+    color: #000000;
+    
+    /* ⭐ แก้ไขค่า font-size ตรงนี้ ⭐ */
+    font-size: 1.5em; /* ลองเปลี่ยนจากค่าเดิม (อาจเป็น 1.2em) ให้เป็น 1.5em */
+    
+    font-weight: bold;
+    width: 600px; 
+    border-radius: 5px;
+}
